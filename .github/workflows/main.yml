@@ -1,4 +1,4 @@
-name: Calc Pipeline
+name: Simple Calc Pipeline
 
 on: [push]
 
@@ -15,5 +15,8 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run calculation
+      - name: Run calculation with secrets
+        env:
+          NUM_A: ${{ secrets.NUM_A }}
+          NUM_B: ${{ secrets.NUM_B }}
         run: python calc.py
