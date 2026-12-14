@@ -1,7 +1,8 @@
-a = 2
-b = 3
+import os
+
+a = int(os.environ.get("NUM_A", 0))
+b = int(os.environ.get("NUM_B", 0))
 c = a + b
 
-print("a =", a)
-print("b =", b)
-print("c = a + b =", c)
+print("Calculation complete!")
+print("Result:", c)
